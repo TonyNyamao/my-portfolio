@@ -250,6 +250,19 @@
     line-height: 1.7;
   }
 
+  .post-cta {
+    margin-top: 2px;
+    width: fit-content;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.93rem;
+  }
+
+  .post-cta:hover {
+    text-decoration: underline;
+  }
+
   .meta {
     margin-top: auto;
     color: var(--muted);
@@ -259,6 +272,10 @@
     gap: 8px;
     border-top: 1px solid var(--line);
     padding-top: 12px;
+  }
+
+  .meta span:first-child {
+    font-weight: 600;
   }
 
   .newsletter {
@@ -293,6 +310,12 @@
     font-size: 0.95rem;
   }
 
+  @media (max-width: 1120px) {
+    .posts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 920px) {
     .posts-grid {
       grid-template-columns: 1fr;
@@ -308,12 +331,89 @@
       align-items: start;
       flex-direction: column;
     }
+
+    .nav {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav::-webkit-scrollbar { display: none; }
+
+    .nav a {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    .newsletter { padding: 20px; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-copy {
+      padding: 24px;
+    }
+
+    .post-card {
+      min-height: auto;
+      padding: 18px;
+    }
+
+    .post-card h3 {
+      font-size: 1.15rem;
+    }
+
+    .post-card p {
+      font-size: 0.98rem;
+    }
+
+    .meta {
+      font-size: 0.84rem;
+    }
+
+    .newsletter strong {
+      font-size: 1.2rem;
+    }
   }
 
   @media (max-width: 640px) {
-    .shell { width: min(100% - 1rem, 1180px); }
-    .hero-copy { padding: 20px; }
+    .shell { width: min(100% - 0.75rem, 1180px); padding: 16px 0 40px; }
+    .hero-copy { padding: 18px; min-height: auto; }
+    .nav a { padding: 9px 12px; font-size: 0.9rem; }
+    .lede { font-size: 0.98rem; }
+    .button { width: 100%; }
+    .cta-row { width: 100%; }
+    .cta-row .button { padding: 12px 16px; }
+    .section { margin-top: 18px; gap: 12px; }
+    .section-head h2 { font-size: 1.4rem; }
+    .section-head { margin-top: 8px; margin-bottom: 4px; }
+    .posts-grid { gap: 12px; }
+    .post-card {
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(15, 18, 17, 0.06);
+    }
+    .post-cta { font-size: 0.9rem; }
+    .tag { font-size: 11px; }
+    .newsletter {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+    }
+    .newsletter p { font-size: 0.95rem; }
+    .footer { margin-top: 18px; font-size: 0.88rem; }
     h1 { font-size: 2.3rem; }
+  }
+
+  @media (max-width: 430px) {
+    .shell { width: calc(100% - 0.5rem); }
+    .hero-copy { padding: 16px; }
+    h1 { font-size: clamp(1.9rem, 12vw, 2.4rem); }
+    .lede { font-size: 0.92rem; line-height: 1.65; }
+    .post-card { padding: 14px; }
+    .post-card h3 { font-size: 1.05rem; }
+    .post-card p { font-size: 0.93rem; }
+    .meta { font-size: 0.8rem; }
   }
 </style>
 </head>
@@ -362,7 +462,8 @@
           </div>
           <h3>How I build reporting workflows that people actually trust</h3>
           <p>A practical breakdown of data validation, source-of-truth design, and the small process choices that reduce reporting noise.</p>
-          <div class="meta"><span>Draft</span><span>8 min read</span></div>
+          <a class="post-cta" href="#">Read preview</a>
+          <div class="meta"><span>Apr 2026</span><span>8 min read</span></div>
         </article>
 
         <article class="post-card">
@@ -372,7 +473,8 @@
           </div>
           <h3>What AI Fluency actually means in day-to-day work</h3>
           <p>A short article about using AI with structure, judgment, and accountability instead of treating it like a magic wand.</p>
-          <div class="meta"><span>Draft</span><span>6 min read</span></div>
+          <a class="post-cta" href="#">Read preview</a>
+          <div class="meta"><span>Apr 2026</span><span>6 min read</span></div>
         </article>
 
         <article class="post-card">
@@ -382,7 +484,8 @@
           </div>
           <h3>Why I’m studying information security alongside data work</h3>
           <p>A reflection on how privacy, access control, and resilience shape better systems across analytics and product teams.</p>
-          <div class="meta"><span>Draft</span><span>5 min read</span></div>
+          <a class="post-cta" href="#">Read preview</a>
+          <div class="meta"><span>Apr 2026</span><span>5 min read</span></div>
         </article>
       </div>
 
