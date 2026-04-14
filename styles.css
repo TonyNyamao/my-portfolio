@@ -1,0 +1,237 @@
+:root {
+  --bg: #0b1117;
+  --panel: #121a23;
+  --panel-2: #1a2530;
+  --text: #e8edf2;
+  --muted: #9db0c2;
+  --accent: #63d3ff;
+  --ok: #5fe39c;
+  --warn: #ffcf6e;
+  --line: #263342;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  background: radial-gradient(circle at 20% 20%, #162230 0, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 280px;
+  border-right: 1px solid var(--line);
+  background: linear-gradient(180deg, #101821 0%, #0d141b 100%);
+  padding: 24px 18px;
+}
+
+.sidebar-brand {
+  margin-bottom: 22px;
+}
+
+.brand-id {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.nav-section-label {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.nav-item {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--text);
+  cursor: pointer;
+  margin-bottom: 6px;
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.nav-item:hover,
+.nav-item.active {
+  border-color: var(--accent);
+  background: rgba(99, 211, 255, 0.08);
+}
+
+.main {
+  margin-left: 280px;
+  padding: 28px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #182634 0%, #102130 100%);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.hero-eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 34px;
+}
+
+.hero-desc {
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 72ch;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+}
+
+.tag-amber { background: rgba(255, 207, 110, 0.15); }
+.tag-green { background: rgba(95, 227, 156, 0.15); }
+.tag-blue { background: rgba(99, 211, 255, 0.15); }
+.tag-outline { background: transparent; }
+
+.phase-tabs {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.phase-tab {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--panel);
+}
+
+.phase-tab.active {
+  border-color: var(--accent);
+  background: var(--panel-2);
+}
+
+.notebook-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.nb-topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nb-topbar-title {
+  font-weight: 600;
+}
+
+.nb-topbar-meta,
+.explain-text {
+  color: var(--muted);
+}
+
+.phase-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.cells {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.cell {
+  border: 1px solid var(--line);
+  background: #0d141c;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.cell code {
+  font-family: "IBM Plex Mono", monospace;
+  color: #c6f0ff;
+  white-space: pre-wrap;
+}
+
+.btn-run-all,
+.btn-explain {
+  border: 1px solid var(--accent);
+  background: rgba(99, 211, 255, 0.12);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.explain-bar {
+  margin-top: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.nb-alert {
+  margin: 12px;
+  border: 1px solid var(--warn);
+  background: rgba(255, 207, 110, 0.12);
+  color: #ffe2a6;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 14px;
+  }
+
+  .hero-title {
+    font-size: 26px;
+  }
+}
